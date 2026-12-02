@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#55544f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Ammar Japan Budget</title>
+<style>
+:root{--bg:#403f3d;--hd:#55544f;--ac:#fff3a0;--tx:#fff8dc;--mu:#b9b59a;--ln:#8e8a6c;--ex:#f4735c;--ok:#7bcf8a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,Roboto,sans-serif;background:var(--bg);color:var(--tx);max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+header{background:var(--hd);padding:calc(10px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:4}
+h1{font:italic 700 26px "Segoe Script","Brush Script MT",cursive;color:var(--ac);text-align:center;margin-bottom:8px}
+.rate{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin-bottom:6px}
+.rate input{width:96px;font-size:20px;font-weight:700;text-align:center;border:2px solid var(--ac);border-radius:10px;padding:5px;background:var(--bg);color:var(--ac)}
+.lv{border:2px solid var(--ac);background:none;color:var(--ac);border-radius:10px;padding:7px 12px;font:600 14px inherit}.lv:disabled{opacity:.5}
+.sy{font-size:15px;font-weight:600;margin-top:1px}
+.kv{display:grid;grid-template-columns:auto auto auto;justify-content:start;column-gap:14px;row-gap:4px;margin-top:6px;font-size:15px}.kv b{text-align:right}
+.ad{display:flex;gap:10px;padding:14px}.td{display:flex;align-items:center;gap:14px;padding:14px;border-bottom:1px solid #5a5849}.td input{width:26px;height:26px;accent-color:#fff3a0;flex:none}.td span{flex:1;font-size:17px;word-break:break-word}.td.dn span{text-decoration:line-through;color:var(--mu)}.td button{background:none;border:0;color:var(--mu);font-size:22px;padding:6px 10px}
+.mn{display:flex;justify-content:center;align-items:center;gap:26px;font-size:20px;margin:6px 0}
+.mn button{background:none;border:0;color:var(--tx);font-size:30px;padding:0 10px}
+.stats{display:flex;justify-content:space-around;text-align:center}
+.sl{font-size:12px;letter-spacing:.5px}.sv{font-size:16px;font-weight:600;margin-top:2px}
+.dh{padding:18px 14px 6px;font-size:17px;font-weight:600;border-bottom:2px solid var(--ln)}
+.ex,.bc,.ar{display:flex;gap:14px;padding:12px 14px;border-bottom:1px solid #5a5849;align-items:center;cursor:pointer}
+.ci{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:23px;flex:none;overflow:hidden}.ci img{width:100%;height:100%;object-fit:cover;display:block}
+.grow{flex:1;min-width:0}.r{text-align:right}.nt{color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ca{color:var(--ex);font-size:17px}.mu{color:var(--mu);font-size:13px}.ok{color:var(--ok)}
+.bar{height:16px;border:2px solid var(--ac);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ac)}
+.bc{align-items:flex-start;padding:16px 14px;border-bottom:2px solid var(--ln)}
+.bc p{margin-top:5px;font-size:15px}.tag{background:#7bcf8a;color:#1b2a1b;padding:4px 10px;font-weight:700;font-size:14px;align-self:flex-end}
+.donut{width:210px;height:210px;border-radius:50%;margin:22px auto;display:grid;place-items:center}
+.donut span{width:130px;height:130px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;text-align:center}
+.empty{text-align:center;padding:60px 20px;color:var(--mu)}
+.box{padding:16px 14px}.btn{width:100%;padding:13px;border-radius:12px;border:2px solid var(--ac);background:var(--ac);color:#33321f;font:600 16px inherit;margin-bottom:10px}
+.btn.o{background:none;color:var(--ac)}.btn.d{background:none;color:var(--ex);border-color:var(--ex)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--hd);border-top:2px solid #6d6b60;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-width:0;border:0;background:none;padding:10px 0 9px;color:var(--mu);font:600 11px system-ui,Roboto,sans-serif;white-space:nowrap}
+nav svg{width:24px;height:24px;display:block;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:#fff;font-weight:700}
+.fab{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:max(18px,calc(50% - 242px));width:62px;height:62px;border-radius:50%;border:0;background:#6b6a5c;color:var(--ac);font-size:38px;line-height:1;box-shadow:0 4px 12px #0007;z-index:5}
+#shade{position:fixed;inset:0;background:#0009;display:none;z-index:10}
+#sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:520px;background:var(--hd);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:none;z-index:11;max-height:92vh;overflow:auto}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin:10px 0}.seg button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-weight:600;color:var(--mu)}.seg button.on{background:var(--ac);color:#33321f}
+.f{width:100%;border:2px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg);color:var(--tx);font:inherit}.amt{font-size:30px;font-weight:700;text-align:center}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;margin:0 0 12px}
+.cg button{background:none;border:0;border-radius:12px;color:var(--mu);font:600 12px system-ui,Roboto,sans-serif;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 2px;overflow-wrap:anywhere}
+.cg .ci{width:44px;height:44px;font-size:21px;outline:3px solid transparent;outline-offset:2px}
+.cg button.on{color:var(--ac);background:#0003}.cg button.on .ci{outline-color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style></head><body>
+<header>
+ <h1>Ammar Japan Budget</h1>
+ <label class="rate">1 JPY = <input id="rate" type="number" inputmode="decimal" step="any" min="0.00001" aria-label="MYR per 1 JPY"> MYR</label>
+ <div id="rt" class="mu" style="text-align:center;margin-bottom:4px;font-size:12px"></div>
+ <div id="hd"></div>
+</header>
+<main id="body"></main>
+<button class="fab" onclick="openSheet()" aria-label="Add expense or transfer">+</button>
+<nav>
+ <button data-t="rec" onclick="go('rec')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Records</button>
+ <button data-t="ana" onclick="go('ana')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>Analysis</button>
+ <button data-t="bud" onclick="go('bud')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Budgets</button>
+ <button data-t="list" onclick="go('list')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Check List</button>
+ <button data-t="more" onclick="go('more')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Backup</button>
+</nav>
+<div id="shade" onclick="closeSheet()"></div><div id="sheet" role="dialog" aria-modal="true"></div>
+<script>
+const DEFCATS=[{n:"Food & Dining",i:"🍜",c:"#c62828"},{n:"Transport / Suica",i:"🚇",c:"#6a1b9a"},{n:"Accommodations",i:"🏨",c:"#00838f"},{n:"Shopping",i:"🛍️",c:"#1565c0"},{n:"Attractions",i:"🎌",c:"#ef6c00"},{n:"Convenience Stores",i:"🏪",c:"#2e7d32"},{n:"Souvenirs",i:"🎁",c:"#ad1457"}];
+const okImg=s=>typeof s==="string"&&/^data:image\/(png|webp|jpeg|gif);base64,/.test(s);
+const icH=c=>okImg(c.img)?`<img src="${esc(c.img)}" alt="">`:esc(c.i);
+const cat=n=>S.cats.find(x=>x.n===n)||{i:"💴",c:"#555"},ic=n=>icH(cat(n)),co=n=>cat(n).c;
+const KEY="jp-trip-wallet-v1";
+const DEF={rate:0.029,budgets:{"Food & Dining":1500,"Transport / Suica":600,"Accommodations":2000,"Shopping":1000,"Attractions":500,"Convenience Stores":300,"Souvenirs":400},expenses:[]};
+const $=id=>document.getElementById(id);
+let S=load(),tab="rec",cur="JPY",editId=null;
+const bMYR=n=>(S.bcur[n]==="JPY"?(+S.budgets[n]||0)*S.rate:+S.budgets[n])||0;
+function norm(d){
+ d=d||{};
+ const cats=Array.isArray(d.cats)&&d.cats.length?d.cats.map(c=>({...c})):DEFCATS.map(c=>({...c}));
+ const budgets=d.budgets?{...d.budgets}:{...DEF.budgets},bcur=d.bcur?{...d.bcur}:{},has=n=>cats.some(c=>c.n===n);
+ // v1.2 had "accounts"; transfers now move budget between categories. Turn any account a transfer used into a category.
+ const old=Array.isArray(d.accts)?d.accts:[];
+ const xfers=(Array.isArray(d.xfers)?d.xfers:[]).map(t=>{const o={...t};for(const k of["from","to"]){const a=!has(o[k])&&old.find(a=>a.id===o[k]);
+  if(a){if(!has(a.n)){cats.push({n:a.n,i:a.i,c:a.c,...(a.img?{img:a.img}:{})});budgets[a.n]=+a.bal||0;bcur[a.n]=a.cur==="MYR"?"MYR":"JPY"}o[k]=a.n}}return o})
+  .filter(t=>has(t.from)&&has(t.to)&&t.from!==t.to);
+ return{rate:d.rate>0?d.rate:DEF.rate,rateAt:d.rateAt||null,cats,budgets,bcur,lastCat:has(d.lastCat)?d.lastCat:cats[0].n,
+  expenses:Array.isArray(d.expenses)?d.expenses.map(({acc,...e})=>e):[],xfers,
+  todo:Array.isArray(d.todo)?d.todo.map(x=>({...x})):[]}
+}
+function load(){try{return norm(JSON.parse(localStorage.getItem(KEY)))}catch{return norm()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{alert("Could not save – storage is full or blocked.")}}
+const toMYR=e=>e.cur==="MYR"?e.amt:e.amt*S.rate, toJPY=e=>e.cur==="JPY"?e.amt:e.amt/S.rate;
+const fJ=n=>"¥"+Math.round(n).toLocaleString("en-US"), fM=n=>"RM"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let ym=today().slice(0,7);
+const inM=e=>e.date.startsWith(ym), sum=l=>l.reduce((a,e)=>a+toMYR(e),0);
+const spent=c=>sum(S.expenses.filter(e=>e.cat===c)), totBud=()=>S.cats.reduce((a,c)=>a+bMYR(c.n),0);
+const mLabel=()=>new Date(ym+"-01T00:00").toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+function shift(d){let[y,m]=ym.split("-").map(Number);m+=d;if(m<1){m=12;y--}if(m>12){m=1;y++}ym=y+"-"+String(m).padStart(2,"0");render()}
+const pct=(a,b)=>b>0?Math.min(100,a/b*100):(a>0?100:0);
+// Transfers move budget between categories (e.g. ATM: Wise -> Cash). They change limits, not spending.
+const xNet=n=>S.xfers.reduce((s,t)=>s+(t.to===n?toMYR(t):0)-(t.from===n?toMYR(t):0),0), lim=n=>bMYR(n)+xNet(n);
+// Category picker: grid of icons (a plain <select> can't show icons)
+const catGrid=(id,sel)=>`<div class="cg" id="${id}" data-v="${esc(sel)}" role="radiogroup">${S.cats.map((c,k)=>`<button type="button" role="radio" aria-checked="${c.n===sel}" class="${c.n===sel?"on":""}" onclick="pickC('${id}',${k})"><span class="ci" style="background:${esc(c.c)}">${icH(c)}</span>${esc(c.n)}</button>`).join("")}</div>`;
+function pickC(id,k){const g=$(id);g.dataset.v=S.cats[k].n;[...g.children].forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-checked",j===k)})}
+
+function go(t){tab=t;scrollTo(0,0);render()}
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+ $("hd").innerHTML=head();$("body").innerHTML=({rec:records,ana:analysis,bud:budget,list:checklist,more:backup})[tab]();
+ document.querySelector('.fab').style.display=tab==='list'?'none':'';
+}
+function head(){
+ const y=v=>(v<0?"-":"")+fJ(Math.abs(v)/S.rate);
+ const st=(l,v,c)=>`<div><div class="sl">${l}</div><div class="sv" style="color:${c}">${fM(v)}</div><div class="sy" style="color:${c}">${y(v)}</div></div>`;
+ const tb=totBud(),all=sum(S.expenses),lc=tb-all<0?"var(--ex)":"var(--ok)";
+ const nav=`<div class="mn"><button onclick="shift(-1)" aria-label="Previous month">‹</button><span>${mLabel()}</span><button onclick="shift(1)" aria-label="Next month">›</button></div>`;
+ if(tab==="bud")return `<div class="stats">${st("TOTAL BUDGET",tb,"var(--tx)")}${st("TOTAL SPENT",all,"var(--ex)")}${st("REMAINING",tb-all,lc)}</div>`;
+ if(tab==="list")return `<div class="stats"><div><div class="sl">CHECK LIST</div><div class="sv" style="color:var(--ok)">${S.todo.filter(x=>x.done).length} / ${S.todo.length} done</div></div></div>`;
+ if(tab==="more")return "";
+ return nav+`<div class="stats">${st("EXPENSE",sum(S.expenses.filter(inM)),"var(--ex)")}${st("TRIP LEFT",tb-all,lc)}</div>`;
+}
+function records(){
+ const L=[...S.expenses.filter(inM),...S.xfers.filter(inM).map(t=>({...t,x:1}))].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ if(!L.length)return `<div class="empty">No records in ${mLabel()}.<br>Tap + to add one.</div>`;
+ let h="",last="";
+ const nt=(a,n)=>`<div class="nt">${a}${n?" · "+esc(n):""}</div>`;
+ for(const e of L){
+  if(e.date!==last){last=e.date;h+=`<div class="dh">${new Date(e.date+"T00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",weekday:"long"})}</div>`}
+  h+=e.x?`<div class="ex" onclick="openXfer(${e.id})"><div class="ci" style="background:#6b6a5c;color:var(--ac)">⇄</div><div class="grow"><b style="font-size:18px">Transfer</b>${nt(esc(e.from)+" → "+esc(e.to),e.note)}</div><div class="r"><b style="font-size:17px">${fJ(toJPY(e))}</b><div class="mu">(~${fM(toMYR(e))})</div></div></div>`
+   :`<div class="ex" onclick="openSheet(${e.id})"><div class="ci" style="background:${co(e.cat)}">${ic(e.cat)}</div><div class="grow"><b style="font-size:18px">${esc(e.cat)}</b><div class="nt">${esc(e.note)||"&nbsp;"}</div></div><div class="r"><b class="ca">-${fJ(toJPY(e))}</b><div class="mu">(~${fM(toMYR(e))})</div></div></div>`;
+ }
+ return h;
+}
+function analysis(){
+ const rows=S.cats.map(c=>[c.n,sum(S.expenses.filter(e=>e.cat===c.n&&inM(e)))]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
+ const tot=rows.reduce((a,r)=>a+r[1],0);
+ if(!tot)return `<div class="empty">Nothing to analyse for ${mLabel()} yet.</div>`;
+ let a=0;const stops=rows.map(([c,v])=>{const s=a;a+=v/tot*100;return `${co(c)} ${s}% ${a}%`}).join(",");
+ return `<div class="donut" style="background:conic-gradient(${stops})"><span>${fM(tot)}<br>${fJ(tot/S.rate)}</span></div>`+rows.map(([c,v])=>`<div class="ar"><div class="ci" style="background:${co(c)}">${ic(c)}</div><div class="grow"><div style="display:flex;justify-content:space-between"><b>${esc(c)}</b><span class="ca">-${fM(v)}</span></div><div style="display:flex;justify-content:flex-end"><b class="ca" style="font-size:15px">-${fJ(v/S.rate)}</b></div><div class="bar" style="height:12px"><i style="width:${v/tot*100}%"></i></div></div><b>${(v/tot*100).toFixed(1)}%</b></div>`).join("");
+}
+function budget(){
+ return `<div class="dh">Trip budgets by category (tap to edit)</div>`+S.cats.map((c,k)=>{
+  const b=lim(c.n),x=xNet(c.n),sp=spent(c.n),left=b-sp;
+  return `<div class="bc" onclick="catSheet(${k})"><div class="ci" style="background:${esc(c.c)}">${icH(c)}</div><div class="grow"><b style="font-size:19px">${esc(c.n)}</b>
+  ${(()=>{const sc=`style="color:${sp>b?"var(--ex)":"var(--ok)"}"`,lc=`style="color:${left<0?"var(--ex)":"var(--ok)"}"`,m=left<0?"-":"";
+  return `<div class="kv"><span>Limit</span><b>${fM(b)}</b><b>${fJ(b/S.rate)}</b><span>Spent</span><b ${sc}>${fM(sp)}</b><b ${sc}>${fJ(sp/S.rate)}</b><span>Remaining</span><b ${lc}>${m}${fM(Math.abs(left))}</b><b ${lc}>${m}${fJ(Math.abs(left)/S.rate)}</b></div>`})()}
+  ${Math.abs(x)>=.005?`<p class="mu" style="font-size:13px">Budget ${fJ(bMYR(c.n)/S.rate)} ${x>0?"+":"−"} transfers ${fJ(Math.abs(x)/S.rate)}</p>`:""}<div class="bar"><i style="width:${pct(sp,b)}%;${sp>=b&&b>0?"background:var(--ex)":""}"></i></div></div></div>`}).join("")+`<div class="box"><button class="btn" onclick="openXfer()">⇄ Transfer / ATM withdrawal</button><button class="btn o" onclick="catSheet()">+ Add category</button></div>`;
+}
+let catIdx=null;
+function catSheet(k){
+ catIdx=k===undefined?null:k;const c=catIdx===null?{n:"",i:"🏷️",c:"#1565c0"}:S.cats[k];catImg=okImg(c.img)?c.img:null;
+ $("sheet").innerHTML=`<b style="font-size:18px">${catIdx===null?"Add category":"Edit category"}</b>
+ <input id="cn" class="f" style="margin-top:10px" placeholder="Category name" maxlength="30" value="${esc(c.n)}" aria-label="Category name">
+ <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><div id="cp" class="ci"></div><button class="btn o" style="margin:0;padding:10px" onclick="$('cf').click()">Choose logo image</button><button id="cr" class="btn d" style="margin:0;padding:10px;width:auto" onclick="catImg=null;showCI()">Remove</button><input id="cf" type="file" accept="image/*" hidden onchange="pickImg(this)"></div>
+ <div style="display:flex;gap:10px"><input id="ci" class="f" style="width:84px;text-align:center;font-size:24px" maxlength="4" value="${esc(c.i)}" oninput="showCI()" aria-label="Emoji icon"><input id="cc" class="f" type="color" style="width:84px;padding:4px;height:52px" value="${c.c}" oninput="showCI()" aria-label="Colour"><input id="cb" class="f" data-l="budget" type="number" inputmode="decimal" min="0" placeholder="Budget" value="${+S.budgets[c.n]||""}" aria-label="Budget amount"></div>
+ <div class="seg"><button id="kJ" onclick="setBC('JPY')">Budget in ¥ JPY</button><button id="kM" onclick="setBC('MYR')">Budget in RM</button></div>
+ <button class="btn" onclick="saveCat()">Save category</button>${catIdx===null?"":'<button class="btn d" onclick="delCat()">Delete category</button>'}`;
+ $("shade").style.display=$("sheet").style.display="block";setBC(S.bcur[c.n]||"MYR");showCI();
+}
+let catImg=null;
+function showCI(){const p=$("cp");p.style.background=$("cc").value;p.innerHTML=catImg?`<img src="${esc(catImg)}" alt="">`:esc($("ci").value.trim()||"🏷️");$("cr").style.display=catImg?"":"none"}
+function pickImg(inp){
+ const f=inp.files[0];inp.value="";if(!f)return;
+ const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{URL.revokeObjectURL(u);const m=Math.min(im.naturalWidth,im.naturalHeight);if(!m)return alert("Couldn't read that image.");
+  const s=128,cv=document.createElement("canvas");cv.width=cv.height=s;
+  cv.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,s,s);
+  let d=cv.toDataURL("image/webp",.9);if(!d.startsWith("data:image/webp"))d=cv.toDataURL("image/png");catImg=d;showCI()};
+ im.onerror=()=>{URL.revokeObjectURL(u);alert("Couldn't read that image.")};im.src=u;
+}
+let bc="MYR";function setBC(x){bc=x;$("kJ").classList.toggle("on",x==="JPY");$("kM").classList.toggle("on",x==="MYR");$("cb").placeholder=(x==="JPY"?"¥ ":"RM ")+$("cb").dataset.l}
+function saveCat(){
+ const n=$("cn").value.trim();if(!n){$("cn").focus();return}
+ if(S.cats.some((x,j)=>x.n.toLowerCase()===n.toLowerCase()&&j!==catIdx)){alert("You already have a category with that name.");return}
+ const o={n,i:$("ci").value.trim()||"🏷️",c:$("cc").value};if(catImg)o.img=catImg;
+ if(catIdx===null)S.cats.push(o);else{const old=S.cats[catIdx].n;if(old!==n){S.expenses.forEach(e=>{if(e.cat===old)e.cat=n});S.xfers.forEach(t=>{if(t.from===old)t.from=n;if(t.to===old)t.to=n});if(S.lastCat===old)S.lastCat=n;delete S.budgets[old];delete S.bcur[old]}S.cats[catIdx]=o}
+ S.budgets[n]=Math.max(0,parseFloat($("cb").value)||0);S.bcur[n]=bc;save();closeSheet();render();
+}
+function delCat(){
+ const c=S.cats[catIdx],used=S.expenses.filter(e=>e.cat===c.n);
+ if(S.cats.length<=1)return alert("Keep at least one category.");
+ const xu=S.xfers.filter(t=>t.from===c.n||t.to===c.n).length;
+ if(xu)return alert(`"${c.n}" is used by ${xu} transfer(s). Edit or delete those transfers first.`);
+ if(c.n==="Other"&&used.length)return alert('"Other" still has expenses. Edit or delete those expenses first.');
+ if(!confirm(used.length?`Delete "${c.n}"? Its ${used.length} expense(s) will move to "Other".`:`Delete "${c.n}"?`))return;
+ if(used.length){if(!S.cats.some(x=>x.n==="Other"))S.cats.push({n:"Other",i:"📦",c:"#757575"});used.forEach(e=>e.cat="Other")}
+ S.cats=S.cats.filter(x=>x.n!==c.n);delete S.budgets[c.n];delete S.bcur[c.n];if(S.lastCat===c.n)S.lastCat=S.cats[0].n;save();closeSheet();render();
+}
+function checklist(){
+ const row=x=>`<div class="td${x.done?" dn":""}"><input type="checkbox" ${x.done?"checked":""} onchange="tick('${x.id}')" aria-label="Tick ${esc(x.t)}"><span onclick="tick('${x.id}')">${esc(x.t)}</span><button onclick="delTodo('${x.id}')" aria-label="Remove item">✕</button></div>`;
+ const p=S.todo.filter(x=>!x.done),d=S.todo.filter(x=>x.done);
+ return `<div class="ad"><input id="ti" class="f" style="margin:0" placeholder="Add item (e.g. Passport, eSIM)" maxlength="80" onkeydown="if(event.key==='Enter')addTodo()"><button class="btn" style="width:auto;margin:0;padding:0 18px" onclick="addTodo()">Add</button></div><div style="padding:0 14px 8px"><button class="btn o" style="margin:0;padding:10px" onclick="bulkSheet()">Paste a whole list</button></div>`
+ +(p.length?p.map(row).join(""):`<div class="empty" style="padding:30px">${S.todo.length?"All done! 🎉":"Your list is empty.<br>Add things to pack or do."}</div>`)
+ +(d.length?`<div class="dh">Done (${d.length})</div>`+d.map(row).join(""):"");
+}
+function bulkSheet(){
+ $("sheet").innerHTML=`<b style="font-size:18px">Paste your list</b><p class="mu" style="margin:6px 0 10px">One item per line. Items already on your list are skipped.</p><textarea id="bl" class="f" rows="10" placeholder="Passport&#10;eSIM&#10;Suica"></textarea><button class="btn" onclick="bulkAdd()">Add all</button>`;
+ $("shade").style.display=$("sheet").style.display="block";setTimeout(()=>$("bl").focus(),50);
+}
+function bulkAdd(){
+ const have=new Set(S.todo.map(x=>x.t.toLowerCase())),L=[];
+ for(const raw of $("bl").value.split(/\r?\n/)){const t=raw.trim().slice(0,80);if(t&&!have.has(t.toLowerCase())){have.add(t.toLowerCase());L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,done:false})}}
+ if(!L.length){closeSheet();return}
+ S.todo.unshift(...L);save();closeSheet();render();
+}
+function tick(id){const x=S.todo.find(t=>t.id===id);if(x){x.done=!x.done;save();render()}}
+function addTodo(){const v=$("ti").value.trim();if(!v)return;S.todo.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:v,done:false});save();render();$("ti").focus()}
+function delTodo(id){if(confirm("Remove this item?")){S.todo=S.todo.filter(t=>t.id!==id);save();render()}}
+function backup(){
+ return `<div class="box"><b>Backup your data</b><p class="mu" style="margin:6px 0 14px">Everything is stored only on this phone. Download a copy now and then.</p>
+ <button class="btn" onclick="dlJSON()">Backup Data (JSON)</button><button class="btn o" onclick="dlCSV()">Export CSV</button>
+ <button class="btn o" onclick="$('file').click()">Restore from JSON</button><input id="file" type="file" accept=".json,application/json" hidden onchange="restore(this)">
+ <button class="btn d" style="margin-top:18px" onclick="wipe()">Delete all records</button><p class="mu" style="text-align:center">${S.expenses.length} expenses and ${S.xfers.length} transfers saved on this device</p></div>`;
+}
+$("rate").value=S.rate;
+$("rate").addEventListener("input",e=>{const v=parseFloat(e.target.value);if(v>0){S.rate=v;S.rateAt=null;save();rtNote();render()}});
+$("rate").addEventListener("blur",e=>{e.target.value=S.rate});
+
+function openSheet(id){
+ editId=id||null;const e=editId?S.expenses.find(x=>x.id===editId):null;if(e)cur=e.cur;
+ $("sheet").innerHTML=(e?`<b style="font-size:18px">Edit expense</b>`:`<div class="seg" style="margin-top:0"><button class="on">Expense</button><button onclick="openXfer()">⇄ Transfer</button></div>`)+`
+ <div class="seg"><button id="bJ" onclick="setCur('JPY')">¥ JPY</button><button id="bM" onclick="setCur('MYR')">RM MYR</button></div>
+ <input id="a" class="f amt" type="number" inputmode="decimal" placeholder="0" min="0" step="any" value="${e?e.amt:""}" oninput="prev()" aria-label="Amount">
+ <div id="pv" class="mu" style="text-align:center;margin:-2px 0 12px">&nbsp;</div>
+ ${catGrid("c",e?e.cat:S.lastCat)}
+ <input id="n" class="f" placeholder="What for? (e.g. Drink, Ramen)" maxlength="80" value="${e?esc(e.note):""}"><input id="d" class="f" type="date" value="${e?e.date:today()}">
+ <button class="btn" onclick="saveExp()">${e?"Save changes":"Add expense"}</button>${e?'<button class="btn d" onclick="delExp()">Delete expense</button>':""}`;
+ $("shade").style.display=$("sheet").style.display="block";setCur(cur);setTimeout(()=>$("a").focus(),50);
+}
+function closeSheet(){$("shade").style.display=$("sheet").style.display="none"}
+function setCur(c){cur=c;$("bJ").classList.toggle("on",c==="JPY");$("bM").classList.toggle("on",c==="MYR");prev()}
+function prev(){const a=parseFloat($("a").value)||0;$("pv").textContent=a?(cur==="JPY"?"≈ "+fM(a*S.rate):"≈ "+fJ(a/S.rate)):"\u00a0"}
+function saveExp(){
+ const amt=parseFloat($("a").value);if(!(amt>0)){$("a").focus();return}
+ const o={amt,cur,cat:$("c").dataset.v,note:$("n").value.trim(),date:$("d").value||today()};S.lastCat=o.cat;
+ if(editId)Object.assign(S.expenses.find(x=>x.id===editId),o);else S.expenses.push({id:Date.now(),...o});
+ ym=o.date.slice(0,7);save();closeSheet();render();
+}
+function delExp(){if(confirm("Delete this expense?")){S.expenses=S.expenses.filter(x=>x.id!==editId);save();closeSheet();render()}}
+// Transfer between categories (e.g. ATM withdrawal Wise -> Cash). Moves budget only; not counted as spending.
+function openXfer(id){
+ editId=id||null;const t=editId?S.xfers.find(x=>x.id===editId):null;if(t)cur=t.cur;
+ const find=re=>(S.cats.find(c=>re.test(c.n))||{}).n,from=find(/wise/i)||S.cats[0].n,to=find(/cash/i)||(S.cats.find(c=>c.n!==from)||S.cats[0]).n;
+ $("sheet").innerHTML=(t?`<b style="font-size:18px">Edit transfer</b>`:`<div class="seg" style="margin-top:0"><button onclick="openSheet()">Expense</button><button class="on">⇄ Transfer</button></div>`)+`
+ <div class="seg"><button id="bJ" onclick="setCur('JPY')">¥ JPY</button><button id="bM" onclick="setCur('MYR')">RM MYR</button></div>
+ <input id="a" class="f amt" type="number" inputmode="decimal" placeholder="0" min="0" step="any" value="${t?t.amt:""}" oninput="prev()" aria-label="Amount">
+ <div id="pv" class="mu" style="text-align:center;margin:-2px 0 12px">&nbsp;</div>
+ <div class="mu" style="margin:0 0 2px 4px">From</div>${catGrid("xf",t?t.from:from)}
+ <div class="mu" style="margin:0 0 2px 4px">To</div>${catGrid("xt",t?t.to:to)}
+ <input id="n" class="f" placeholder="Note (e.g. 7-Eleven ATM)" maxlength="80" value="${t?esc(t.note):""}"><input id="d" class="f" type="date" value="${t?t.date:today()}">
+ <p class="mu" style="margin:-2px 0 12px">ATM fee? Add it as an expense in the "From" category.</p>
+ <button class="btn" onclick="saveXfer()">${t?"Save changes":"Add transfer"}</button>${t?'<button class="btn d" onclick="delXfer()">Delete transfer</button>':""}`;
+ $("shade").style.display=$("sheet").style.display="block";setCur(cur);setTimeout(()=>$("a").focus(),50);
+}
+function saveXfer(){
+ const amt=parseFloat($("a").value);if(!(amt>0)){$("a").focus();return}
+ const o={amt,cur,from:$("xf").dataset.v,to:$("xt").dataset.v,note:$("n").value.trim(),date:$("d").value||today()};
+ if(o.from===o.to)return alert("Choose two different categories.");
+ if(editId)Object.assign(S.xfers.find(x=>x.id===editId),o);else S.xfers.push({id:Date.now(),...o});
+ ym=o.date.slice(0,7);save();closeSheet();render();
+}
+function delXfer(){if(confirm("Delete this transfer?")){S.xfers=S.xfers.filter(x=>x.id!==editId);save();closeSheet();render()}}
+function wipe(){if(confirm("Delete ALL expenses and transfers? Download a backup first if unsure.")){S.expenses=[];S.xfers=[];save();render()}}
+function dl(n,t,ty){if(window.AndroidApp)return AndroidApp.save(n,ty,t);const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const stamp=()=>new Date().toISOString().slice(0,10);
+function dlJSON(){dl(`jp-wallet-backup-${stamp()}.json`,JSON.stringify(S,null,2),"application/json")}
+function dlCSV(){const q=v=>`"${String(v).replace(/"/g,'""')}"`;const r=[["Type","Date","Category","Note","Entered currency","Entered amount","JPY","MYR","Rate"]];
+ [...S.expenses,...S.xfers.map(t=>({...t,x:1}))].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id).forEach(e=>r.push([e.x?"Transfer":"Expense",e.date,e.x?e.from+" -> "+e.to:e.cat,e.note,e.cur,e.amt,Math.round(toJPY(e)),toMYR(e).toFixed(2),S.rate]));
+ dl(`jp-wallet-${stamp()}.csv`,"\ufeff"+r.map(x=>x.map(q).join(",")).join("\n"),"text/csv")}
+function restore(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.expenses))throw 0;
+ if(!confirm(`Replace current data with ${d.expenses.length} expenses from this backup?`))return;S=norm(d);save();$("rate").value=S.rate;render()}catch{alert("That file isn't a valid backup.")}};r.readAsText(f)}
+const when=()=>new Date(S.rateAt).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+function rtNote(m){$("rt").textContent=m||(S.rateAt?"Live rate · updated "+when():"Manual rate")}
+// Live rate: fetched automatically on open, when back online, and when returning to the app after an hour.
+let busy=false;
+async function liveRate(){
+ if(busy)return;busy=true;let ok=false;
+ const src=["https://open.er-api.com/v6/latest/JPY","https://api.frankfurter.dev/v1/latest?base=JPY&symbols=MYR"];
+ for(const u of src){try{const j=await(await fetch(u,{cache:"no-store"})).json(),v=+j.rates.MYR;if(v>0){const nv=Math.round(v*1e5)/1e5,ch=nv!==S.rate;S.rate=nv;S.rateAt=new Date().toISOString();save();if(document.activeElement!==$("rate"))$("rate").value=S.rate;ok=true;if(ch)render();break}}catch{}}
+ busy=false;rtNote(ok?"":S.rateAt?"Offline · using rate from "+when():"Offline · using manual rate");
+}
+addEventListener("online",liveRate);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(!S.rateAt||Date.now()-Date.parse(S.rateAt)>36e5))liveRate()});
+rtNote("Updating rate…");
+render();
+liveRate();
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>

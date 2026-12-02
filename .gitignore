@@ -1,0 +1,14 @@
+# Signing key and its password: never on GitHub (anyone with both could sign fake updates)
+android/release.keystore
+android/keystore-password.txt
+*.keystore
+*.jks
+
+# Build outputs (rebuilt by android/build-apk.sh)
+*.apk
+*.idsig
+*.zip
+android/build/
+
+# Local Claude settings
+.claude/
