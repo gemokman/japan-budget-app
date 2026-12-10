@@ -90,7 +90,9 @@ function norm(d){
   todo:Array.isArray(d.todo)?d.todo.map(x=>({...x})):[]}
 }
 function load(){try{return norm(JSON.parse(localStorage.getItem(KEY)))}catch{return norm()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{alert("Could not save – storage is full or blocked.")}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{alert("Could not save – storage is full or blocked.")}pushW()}
+// Android home-screen widget (APK only): send the "Trip left" numbers after every save.
+function pushW(){if(!window.AndroidApp||!AndroidApp.widget)return;const v=totBud()-sum(S.expenses),m=v<0?"-":"";try{AndroidApp.widget(m+fM(Math.abs(v)),m+fJ(Math.abs(v)/S.rate),v<0)}catch{}}
 const toMYR=e=>e.cur==="MYR"?e.amt:e.amt*S.rate, toJPY=e=>e.cur==="JPY"?e.amt:e.amt/S.rate;
 const fJ=n=>"¥"+Math.round(n).toLocaleString("en-US"), fM=n=>"RM"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -287,6 +289,7 @@ addEventListener("online",liveRate);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(!S.rateAt||Date.now()-Date.parse(S.rateAt)>36e5))liveRate()});
 rtNote("Updating rate…");
 render();
+pushW();
 liveRate();
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>

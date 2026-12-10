@@ -42,4 +42,6 @@ draw(192, 0.36, True).save(os.path.join(out, "icon-192.png"), optimize=True)
 draw(512, 0.36, True).save(os.path.join(out, "icon-512.png"), optimize=True)
 # Android adaptive foreground (108dp canvas, ~66dp visible circle): sun radius 30dp.
 draw(432, 30 / 108, False).save(os.path.join(out, "ic_fg.png"), optimize=True)
+# Home-screen widget icon: just the sun, filling the image (goes in android/res/drawable-nodpi/).
+draw(144, 0.5, False).save(os.path.join(out, "widget_icon.png"), optimize=True)
 print("icons written to", out)

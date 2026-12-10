@@ -22,6 +22,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> pickCallback;
     private String pendingText;
+    private String pendingOpen; // "exp" or "xfer" when started from a widget button
+    private boolean loaded;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -42,7 +44,11 @@ public class MainActivity extends Activity {
                 try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) {}
                 return true;
             }
+
+            @Override
+            public void onPageFinished(WebView v, String url) { loaded = true; runOpen(); }
         });
+        pendingOpen = getIntent().getStringExtra("open");
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
@@ -94,6 +100,29 @@ public class MainActivity extends Activity {
                 catch (Exception e) { toast("Can't open the save screen on this phone"); }
             });
         }
+
+        /** Called from the page after every save: the "Trip left" numbers for the home-screen widget. */
+        @JavascriptInterface
+        public void widget(String rm, String jp, boolean neg) {
+            getSharedPreferences("widget", MODE_PRIVATE).edit()
+                .putString("rm", rm).putString("jp", jp).putBoolean("neg", neg).apply();
+            WidgetProvider.refresh(MainActivity.this);
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        pendingOpen = i.getStringExtra("open");
+        if (loaded) runOpen();
+    }
+
+    /** Widget buttons: open the Add expense or Transfer sheet. */
+    private void runOpen() {
+        String js = "exp".equals(pendingOpen) ? "closeSheet();openSheet()" : "xfer".equals(pendingOpen) ? "closeSheet();openXfer()" : null;
+        pendingOpen = null;
+        if (js != null) web.evaluateJavascript(js, null);
     }
 
     @Override

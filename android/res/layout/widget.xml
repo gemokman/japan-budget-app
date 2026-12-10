@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget, styled like MyMoney's: icon, Trip left (RM + ¥), add-expense and transfer buttons.
+     RemoteViews only allow certain views, so dividers are FrameLayouts, not plain Views. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="10dp"
+    android:paddingEnd="4dp">
+
+    <ImageView
+        android:id="@+id/w_icon"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:contentDescription="Open Ammar Japan Budget"
+        android:src="@drawable/widget_icon" />
+
+    <LinearLayout
+        android:id="@+id/w_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:text="Trip left"
+            android:textColor="#B9B59A"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/w_rm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:text="Open app once"
+            android:textColor="#FFF8DC"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/w_jp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:textColor="#FFF8DC"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="1dp"
+        android:layout_height="34dp"
+        android:background="#40FFF8DC" />
+
+    <ImageView
+        android:id="@+id/w_add"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:contentDescription="Add expense"
+        android:padding="15dp"
+        android:src="@drawable/w_up" />
+
+    <FrameLayout
+        android:layout_width="1dp"
+        android:layout_height="34dp"
+        android:background="#40FFF8DC" />
+
+    <ImageView
+        android:id="@+id/w_xfer"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:contentDescription="Transfer"
+        android:padding="15dp"
+        android:src="@drawable/w_xfer" />
+</LinearLayout>
