@@ -31,13 +31,13 @@
             android:singleLine="true"
             android:text="Trip left"
             android:textColor="#B9B59A"
-            android:textSize="14sp" />
+            android:textSize="15sp" />
 
         <TextView
             android:id="@+id/w_rm"
             android:layout_width="match_parent"
-            android:layout_height="30dp"
-            android:autoSizeMaxTextSize="23sp"
+            android:layout_height="24dp"
+            android:autoSizeMaxTextSize="18sp"
             android:autoSizeMinTextSize="11sp"
             android:autoSizeTextType="uniform"
             android:gravity="center_vertical"
@@ -49,8 +49,8 @@
         <TextView
             android:id="@+id/w_jp"
             android:layout_width="match_parent"
-            android:layout_height="25dp"
-            android:autoSizeMaxTextSize="19sp"
+            android:layout_height="20dp"
+            android:autoSizeMaxTextSize="15sp"
             android:autoSizeMinTextSize="10sp"
             android:autoSizeTextType="uniform"
             android:gravity="center_vertical"
