@@ -12,8 +12,8 @@
 
     <ImageView
         android:id="@+id/w_icon"
-        android:layout_width="54dp"
-        android:layout_height="54dp"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
         android:contentDescription="Open Ammar Japan Budget"
         android:src="@drawable/widget_icon" />
 
@@ -21,7 +21,7 @@
         android:id="@+id/w_text"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="10dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -35,21 +35,27 @@
 
         <TextView
             android:id="@+id/w_rm"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:singleLine="true"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:autoSizeMaxTextSize="23sp"
+            android:autoSizeMinTextSize="11sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center_vertical"
+            android:maxLines="1"
             android:text="Open app once"
             android:textColor="#FFF8DC"
-            android:textSize="23sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/w_jp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:singleLine="true"
+            android:layout_width="match_parent"
+            android:layout_height="25dp"
+            android:autoSizeMaxTextSize="19sp"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center_vertical"
+            android:maxLines="1"
             android:textColor="#FFF8DC"
-            android:textSize="19sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -60,10 +66,10 @@
 
     <ImageView
         android:id="@+id/w_add"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
         android:contentDescription="Add expense"
-        android:padding="16dp"
+        android:padding="14dp"
         android:src="@drawable/w_up" />
 
     <FrameLayout
@@ -73,9 +79,9 @@
 
     <ImageView
         android:id="@+id/w_xfer"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
         android:contentDescription="Transfer"
-        android:padding="16dp"
+        android:padding="14dp"
         android:src="@drawable/w_xfer" />
 </LinearLayout>
